@@ -1,0 +1,5 @@
+dataset/
+results/
+*.exe
+__pycache__/
+*.py[cod]

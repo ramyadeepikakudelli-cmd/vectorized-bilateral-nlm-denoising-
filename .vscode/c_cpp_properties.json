@@ -1,0 +1,18 @@
+{
+    "configurations": [
+        {
+            "name": "MSYS2 UCRT64 GCC",
+            "includePath": [
+                "${workspaceFolder}\\**",
+                "${workspaceFolder}\\include",
+                "C:\\msys64\\ucrt64\\include\\opencv5"
+            ],
+            "defines": [],
+            "compilerPath": "C:\\msys64\\ucrt64\\bin\\g++.exe",
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "windows-gcc-x64"
+        }
+    ],
+    "version": 4
+}

@@ -1,0 +1,132 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build bilateral denoising demo (UCRT64)",
+            "type": "process",
+            "command": "C:\\msys64\\ucrt64\\bin\\g++.exe",
+            "args": [
+                "-std=c++17",
+                "-O2",
+                "-Wall",
+                "-Wextra",
+                "-IC:\\msys64\\ucrt64\\include\\opencv5",
+                "-I${workspaceFolder}\\include",
+                "${workspaceFolder}\\src\\main.cpp",
+                "${workspaceFolder}\\src\\bilateral_scalar.cpp",
+                "${workspaceFolder}\\src\\bilateral_simd.cpp",
+                "-LC:\\msys64\\ucrt64\\lib",
+                "-lopencv_highgui",
+                "-lopencv_imgcodecs",
+                "-lopencv_imgproc",
+                "-lopencv_core",
+                "-o",
+                "${workspaceFolder}\\bilateral_denoise.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
+                }
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "Build dataset noise utility (UCRT64)",
+            "type": "process",
+            "command": "C:\\msys64\\ucrt64\\bin\\g++.exe",
+            "args": [
+                "-std=c++17",
+                "-O2",
+                "-Wall",
+                "-Wextra",
+                "-IC:\\msys64\\ucrt64\\include\\opencv5",
+                "${workspaceFolder}\\src\\prepare_dataset.cpp",
+                "-LC:\\msys64\\ucrt64\\lib",
+                "-lopencv_imgcodecs",
+                "-lopencv_core",
+                "-o",
+                "${workspaceFolder}\\prepare_dataset.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
+                }
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": "build"
+        },
+        {
+            "label": "Build scalar vs AVX2 benchmark (UCRT64)",
+            "type": "process",
+            "command": "C:\\msys64\\ucrt64\\bin\\g++.exe",
+            "args": [
+                "-std=c++17",
+                "-O2",
+                "-Wall",
+                "-Wextra",
+                "-IC:\\msys64\\ucrt64\\include\\opencv5",
+                "-I${workspaceFolder}\\include",
+                "${workspaceFolder}\\src\\benchmark.cpp",
+                "${workspaceFolder}\\src\\bilateral_scalar.cpp",
+                "${workspaceFolder}\\src\\bilateral_simd.cpp",
+                "-LC:\\msys64\\ucrt64\\lib",
+                "-lopencv_imgcodecs",
+                "-lopencv_core",
+                "-o",
+                "${workspaceFolder}\\benchmark.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
+                }
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": "build"
+        },
+        {
+            "label": "Build image-quality evaluator (UCRT64)",
+            "type": "process",
+            "command": "C:\\msys64\\ucrt64\\bin\\g++.exe",
+            "args": [
+                "-std=c++17",
+                "-O2",
+                "-Wall",
+                "-Wextra",
+                "-IC:\\msys64\\ucrt64\\include\\opencv5",
+                "-I${workspaceFolder}\\include",
+                "${workspaceFolder}\\src\\evaluate_quality.cpp",
+                "${workspaceFolder}\\src\\bilateral_scalar.cpp",
+                "${workspaceFolder}\\src\\bilateral_simd.cpp",
+                "-LC:\\msys64\\ucrt64\\lib",
+                "-lopencv_imgcodecs",
+                "-lopencv_imgproc",
+                "-lopencv_core",
+                "-o",
+                "${workspaceFolder}\\evaluate_quality.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
+                }
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": "build"
+        }
+    ]
+}
